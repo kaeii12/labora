@@ -52,6 +52,99 @@ Bilgisayar laboratuvarlarında öğretmenin öğrenci ekranlarını izlemesini, 
 
 Gereksinimler: Windows 10/11, Node.js 20 veya üzeri, PostgreSQL (boş bir veritabanı), .NET SDK (yalnızca ajanı derleyen bilgisayarda).
 
+### Adım adım kurulum (sıfırdan başlayanlar için)
+
+Kurulum iki bölümdür: **öğretmen bilgisayarı** (sunucu + panel) ve **öğrenci bilgisayarları** (ajan). Hepsi aynı yerel ağda (aynı Wi-Fi/LAN) olmalıdır.
+
+**1. Öğretmen bilgisayarına gerekli programları kurun**
+
+| Program | Nereden | Not |
+|---|---|---|
+| Node.js (LTS, 20 veya üzeri) | https://nodejs.org | Varsayılan ayarlarla kurun. Kontrol: `node -v` |
+| PostgreSQL | https://www.postgresql.org/download/windows/ | Kurulum sırasında `postgres` kullanıcısı için bir **parola** belirleyin ve unutmayın. Port `5432` kalsın. |
+| Git (isteğe bağlı) | https://git-scm.com | Depoyu `git clone` ile indirmek için. Yoksa GitHub'dan ZIP indirin. |
+| .NET SDK (yalnızca ajanı derleyen bilgisayarda) | https://dotnet.microsoft.com/download | Öğrenci bilgisayarlarına SDK gerekmez, derlenmiş paket yeterlidir. |
+
+**2. Projeyi indirin**
+
+```powershell
+git clone https://github.com/KULLANICI/labora.git
+cd labora
+```
+
+(Depo özelse, GitHub'da **Code > Download ZIP** ile indirip bir klasöre çıkarabilirsiniz.)
+
+**3. Boş veritabanını oluşturun**
+
+PowerShell'de (`postgres` parolasını soracaktır):
+
+```powershell
+psql -U postgres -h 127.0.0.1 -c "CREATE DATABASE sinif_yonetim;"
+```
+
+`psql` tanınmıyorsa PostgreSQL'in `bin` klasörünü (örn. `C:\Program Files\PostgreSQL\16\bin`) PATH'e ekleyin ya da Başlat menüsündeki **SQL Shell (psql)** uygulamasını açıp `CREATE DATABASE sinif_yonetim;` yazın. Tabloları sunucu ilk açılışta kendisi oluşturur.
+
+**4. `.env` dosyasını hazırlayın**
+
+```powershell
+cd server
+Copy-Item .env.example .env
+notepad .env
+```
+
+En az şu üç satırı değiştirin:
+
+| Satır | Ne yazılmalı |
+|---|---|
+| `DATABASE_URL` | `postgresql://postgres:PAROLANIZ@127.0.0.1:5432/sinif_yonetim` içindeki `PAROLANIZ` yerine 1. adımda belirlediğiniz PostgreSQL parolası |
+| `TEACHER_PASSWORD` | Panele girişte kullanacağınız, en az 16 karakterlik uzun bir parola |
+| `AGENT_PAIRING_KEY` | En az 20 karakterlik rastgele anahtar. Üretmek için: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+
+Parolanızda `@ : / #` gibi özel karakterler varsa `DATABASE_URL` içinde sorun çıkarabilir; başlangıçta harf ve rakamlardan oluşan bir veritabanı parolası kullanın.
+
+**5. Paneli derleyip sunucuyu başlatın**
+
+```powershell
+npm install
+cd ..\web
+npm install
+npm run build
+cd ..\server
+npm start
+```
+
+Tarayıcıda `http://localhost:3000` adresini açın; `TEACHER_USER` (varsayılan `ogretmen`) ve `TEACHER_PASSWORD` ile giriş yapın.
+
+**6. Güvenlik duvarında portu açın (öğrenci bilgisayarları bağlanabilsin diye)**
+
+Yönetici PowerShell'de:
+
+```powershell
+New-NetFirewallRule -DisplayName "Labora" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -Action Allow
+```
+
+Öğretmen bilgisayarının IP adresini `ipconfig` ile öğrenin (örn. `192.168.1.10`). Bu adresi öğretmen bilgisayarında sabit tutmanız (router'dan DHCP rezervasyonu) önerilir.
+
+**7. Öğrenci ajanını hazırlayın ve kurun**
+
+1. Öğretmen bilgisayarında `agent` klasöründe `agent-config.example.json` dosyasını `agent-config.json` olarak kopyalayın.
+2. İçinde `serverUrl` değerini `ws://ÖĞRETMEN-IP:3000/ws/agent`, `pairingKey` değerini `.env` içindeki `AGENT_PAIRING_KEY` ile **aynı** olacak şekilde, `deviceId` ve `displayName` değerlerini her bilgisayar için benzersiz (LAB-01, LAB-02...) yapın.
+3. Ajanı derleyin (`kurulum\OGRETMEN_PC_HAZIRLA.bat` bunu yapar ve `OgrenciPaketi` klasörünü üretir) ve paketi öğrenci bilgisayarlarına taşıyın.
+4. Öğrenci bilgisayarında `OGRENCI_KUR.bat` dosyasını **yönetici olarak** çalıştırın. Ajan her oturum açılışında otomatik başlar.
+5. Panelde bilgisayarın listede göründüğünü kontrol edin.
+
+**Sık karşılaşılan sorunlar**
+
+| Belirti | Olası neden / çözüm |
+|---|---|
+| `npm start` "DATABASE_URL" veya bağlantı hatası veriyor | PostgreSQL servisi çalışmıyor, parola yanlış ya da `sinif_yonetim` veritabanı oluşturulmamış. |
+| `node` veya `npm` tanınmıyor | Node.js kurulumundan sonra PowerShell'i kapatıp yeniden açın. |
+| `EADDRINUSE` / port 3000 dolu | Başka bir program 3000'i kullanıyor; `.env` içinde `PORT` değerini değiştirin (güvenlik duvarı kuralını da güncelleyin). |
+| Öğrenci bilgisayarı panelde görünmüyor | IP adresi veya `pairingKey` yanlış, güvenlik duvarı portu engelliyor ya da bilgisayarlar farklı ağlarda. Öğrenci bilgisayarından `http://ÖĞRETMEN-IP:3000` adresini tarayıcıda açmayı deneyin. |
+| Panele giriş yapılamıyor | `TEACHER_USER` / `TEACHER_PASSWORD` değerlerini `.env` içinde kontrol edin. Unutulduysa: `node --env-file=.env scripts/reset-teacher-password.mjs` |
+
+Aşağıdaki bölümler aynı adımların kısa özeti ve betik seçenekleridir.
+
 ### Elle kurulum (öğretmen bilgisayarı)
 
 ```powershell

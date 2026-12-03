@@ -14,6 +14,8 @@ Bilgisayar laboratuvarlarında öğretmenin öğrenci ekranlarını izlemesini, 
 
 ## Özellikler
 
+Her özelliğin sade bir dille, adım adım anlatımı için: **[docs/OZELLIKLER.md](docs/OZELLIKLER.md)**
+
 **Temel**
 - Tüm öğrenci bilgisayarlarının canlı ekran önizlemesi, tek cihazı büyütme
 - Tek veya toplu mesaj gönderme
@@ -51,6 +53,8 @@ Bilgisayar laboratuvarlarında öğretmenin öğrenci ekranlarını izlemesini, 
 ## Kurulum
 
 Gereksinimler: Windows 10/11, Node.js 20 veya üzeri, PostgreSQL (boş bir veritabanı), .NET SDK (yalnızca ajanı derleyen bilgisayarda).
+
+**Desteklenen ortam:** Yalnızca Windows 10/11 üzerinde denenmiştir. Öğrenci ajanı Windows'a özgüdür (WinForms, `shutdown.exe`). Kurulum betikleri de Windows içindir. Sunucu Node.js ve PostgreSQL ile başka sistemlerde çalışabilir ama test edilmemiştir ve desteklenmez.
 
 ### Adım adım kurulum (sıfırdan başlayanlar için)
 

@@ -137,7 +137,8 @@ New-NetFirewallRule -DisplayName "Labora" -Direction Inbound -Protocol TCP -Loca
 2. İçinde `serverUrl` değerini `ws://ÖĞRETMEN-IP:3000/ws/agent`, `pairingKey` değerini `.env` içindeki `AGENT_PAIRING_KEY` ile **aynı** olacak şekilde yazın. `deviceId` ve `displayName` değerlerini her bilgisayar için benzersiz yapın. **`deviceId` mutlaka `LAB-01`, `LAB-02` ... `LAB-24` biçiminde olmalıdır** (büyük harf, tire, iki haneli sayı). Panelin laboratuvar ekranı 24 yuvalıdır ve yalnızca bu adları gösterir; başka bir adla (örn. `PC-5`, `sinif-a`) kaydedilen bilgisayar bağlanır ama laboratuvar ekranında görünmez, yalnızca Cihaz Yönetimi listesinde yer alır.
 3. Ajanı derleyin (`kurulum\OGRETMEN_PC_HAZIRLA.bat` bunu yapar ve `OgrenciPaketi` klasörünü üretir) ve paketi öğrenci bilgisayarlarına taşıyın.
 4. Öğrenci bilgisayarında `OGRENCI_KUR.bat` dosyasını **yönetici olarak** çalıştırın. Ajan her oturum açılışında otomatik başlar.
-5. Panelde bilgisayarın listede göründüğünü kontrol edin.
+5. **Eşleştirme istekleri açıksa** (`PAIRING_REQUESTS_ENABLED=1`): öğrenci bilgisayarlarını bağlamadan önce panelde **Cihaz Yönetimi → Bekleyen eşleştirme istekleri** bölümündeki **"10 dk aç"** düğmesine basın. Rozet "Eşleştirme açık" olur ve 10 dakika boyunca yeni bilgisayarlar istek gönderebilir. Gelen isteği **Onayla** ile kabul edin. Süre dolunca eşleştirme kapanır; gerekirse düğmeye yeniden basın. Pencere kapalıyken gelen yeni istekler kabul edilmez.
+6. Panelde bilgisayarın listede göründüğünü kontrol edin.
 
 **Sık karşılaşılan sorunlar**
 

@@ -147,7 +147,7 @@ Panelde **Sınıf Araçları** menüsü altında dört araç çıkar.
 Kapıdaki görevli gibi düşünün. Her yeni bilgisayarın girmek için izni gerekir.
 - Her öğrenci bilgisayarı kendine özel bir anahtarla bağlanır.
 - Yeni bilgisayar ekranda bir **kod** gösterir ve panelde **"bekleyen istek"** olarak görünür. Siz **onaylar** ya da **reddedersiniz**.
-- Eşleştirme penceresi panelden **10 dakikalığına** açılır.
+- **Önemli:** Yeni bilgisayarları bağlamadan önce panelde **Cihaz Yönetimi → Bekleyen eşleştirme istekleri** bölümündeki **"10 dk aç"** düğmesine basın. Rozet "Eşleştirme açık" olur ve eşleştirme penceresi **10 dakikalığına** açılır. Süre dolunca ya da **Kapat** düğmesine basınca "Eşleştirme kapalı" olur ve yeni istekler kabul edilmez.
 - İstediğiniz bilgisayarı **engelleyebilir**, çevrimdışı olanı panelden **silebilirsiniz**. Silince anahtarı iptal olur, geçmiş kayıtlar korunur.
 - `PAIRING_ENFORCE=1` yaparsanız **yalnızca onaylı** bilgisayarlar bağlanabilir.
 - Eşleştirme istekleri güvenli (HTTPS) bağlantı ister. Düz HTTP'de yalnızca yerel deneme için `ALLOW_INSECURE_PAIRING=1` kullanın.

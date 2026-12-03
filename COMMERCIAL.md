@@ -18,7 +18,7 @@ Emin değilseniz yazın; kullanım durumunuza göre izin verilebilir.
 
 ## İletişim
 
-Ticari lisans, destek ve güvenlik bildirimleri için: **EPOSTA-ADRESINIZI-YAZIN**
+Ticari lisans, destek ve güvenlik bildirimleri için: **odevkontrollerim@gmail.com**
 
 ## Katkı
 

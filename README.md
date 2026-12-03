@@ -16,6 +16,8 @@ Bilgisayar laboratuvarlarında öğretmenin öğrenci ekranlarını izlemesini, 
 
 Her özelliğin sade bir dille, adım adım anlatımı için: **[docs/OZELLIKLER.md](docs/OZELLIKLER.md)**
 
+Öğretmen paneli adım adım kullanım kılavuzu (PDF): **[docs/Labora_Kullanim_Kilavuzu_v0.7.pdf](docs/Labora_Kullanim_Kilavuzu_v0.7.pdf)**
+
 **Temel**
 - Tüm öğrenci bilgisayarlarının canlı ekran önizlemesi, tek cihazı büyütme
 - Tek veya toplu mesaj gönderme

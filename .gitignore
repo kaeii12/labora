@@ -1,0 +1,33 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+**/bin/
+**/obj/
+publish/
+*.exe
+
+# Gizli bilgiler (ASLA yüklemeyin)
+.env
+.env.*
+!.env.example
+**/.env
+agent-config.json
+!agent-config.example.json
+
+# Yedekler ve geçici dosyalar
+*backup*
+*yedek*
+*.bak
+*.rar
+*.zip
+*.log
+Rlease/
+duzelt_*.ps1
+
+# Editör / işletim sistemi
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+.DS_Store

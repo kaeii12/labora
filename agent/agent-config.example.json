@@ -1,0 +1,1 @@
+{"serverUrl":"ws://192.168.1.10:3000/ws/agent","deviceId":"LAB-01","displayName":"LAB-01","pairingKey":"CHANGE_TO_THE_SAME_LONG_RANDOM_KEY","captureIntervalMs":2000}

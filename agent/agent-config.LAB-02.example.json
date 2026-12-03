@@ -1,0 +1,8 @@
+{
+  "serverUrl": "ws://127.0.0.1:3000/ws/agent",
+  "deviceId": "LAB-02",
+  "displayName": "LAB-02 Test",
+  "pairingKey": "",
+  "captureIntervalMs": 2000,
+  "enableAutoPairing": true
+}

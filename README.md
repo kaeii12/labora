@@ -68,7 +68,7 @@ Kurulum iki bölümdür: **öğretmen bilgisayarı** (sunucu + panel) ve **öğr
 **2. Projeyi indirin**
 
 ```powershell
-git clone https://github.com/KULLANICI/labora.git
+git clone https://github.com/kaeii12/labora.git
 cd labora
 ```
 

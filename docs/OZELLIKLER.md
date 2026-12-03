@@ -40,6 +40,8 @@ Basit bir benzetme: sunucu bir telsiz santrali, panel öğretmenin mikrofonu, aj
 - Kartta bilgisayarın adı ve durumu yazar: **Bağlı** (açık ve ağda) ya da **Çevrimdışı** (kapalı ya da ağda değil).
 - Ekran görüntüleri **kaydedilmez**. Yalnızca o anda canlı gösterilir.
 
+> **Adlandırma kuralı (önemli):** Her öğrenci bilgisayarının kimliği (`deviceId`) mutlaka **`LAB-01`, `LAB-02` ... `LAB-24`** biçiminde olmalıdır. Panel 24 yuvalıdır ve yalnızca bu adları kartlarda gösterir. Başka bir adla eklenen bilgisayar bağlanabilir ama laboratuvar ekranında görünmez, yalnızca Cihaz Yönetimi listesinde çıkar. Kimliği öğrenci bilgisayarındaki `agent-config.json` dosyasına ve Cihaz Yönetimi'nde "Cihaz kimliği" alanına aynı yazın.
+
 ### 2.2 Bilgisayar seçme ve filtreleme
 
 - Her kartta bir **onay kutusu** vardır. İşaretlediğiniz bilgisayarlara toplu işlem yapabilirsiniz.
